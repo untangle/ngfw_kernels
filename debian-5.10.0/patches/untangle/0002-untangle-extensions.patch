@@ -227,7 +227,7 @@ Index: linux-5.10.205-untangle-3/net/ipv4/ip_sockglue.c
 +		if (len < sizeof(struct ip_sendnfmark_opts)) {
 +			return -EINVAL;
 +		}
-+		if(copy_to_user(optval, &opts, sizeof(struct ip_sendnfmark_opts))) {
++		if (copy_to_sockptr(optval, &opts, sizeof(struct ip_sendnfmark_opts))) {
 +			return -EFAULT;
 +		}
 +		return 0;

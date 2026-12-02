@@ -1,0 +1,29 @@
+--- a/debian/config/config
++++ b/debian/config/config
+@@ -6453,10 +6453,10 @@
+ CONFIG_MODULE_FORCE_UNLOAD=y
+ CONFIG_MODVERSIONS=y
+ # CONFIG_MODULE_SRCVERSION_ALL is not set
+-CONFIG_MODULE_SIG=y
++# CONFIG_MODULE_SIG is not set
+ #. Signature validation is a run-time option
+ # CONFIG_MODULE_SIG_FORCE is not set
+-CONFIG_MODULE_SIG_ALL=y
++# CONFIG_MODULE_SIG_ALL is not set
+ ## choice: Which hash algorithm should modules be signed with?
+ # CONFIG_MODULE_SIG_SHA1 is not set
+ # CONFIG_MODULE_SIG_SHA224 is not set
+@@ -7772,11 +7772,11 @@
+ ##
+ ## file: security/lockdown/Kconfig
+ ##
+-CONFIG_SECURITY_LOCKDOWN_LSM=y
++# CONFIG_SECURITY_LOCKDOWN_LSM is not set
+ ## choice: Kernel default lockdown mode
+ CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE=y
+ ## end choice
+-CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT=y
++# CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT is not set
+ 
+ ##
+ ## file: security/selinux/Kconfig
