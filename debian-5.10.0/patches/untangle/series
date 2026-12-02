@@ -7,3 +7,13 @@
 0007-untangle-physdev.patch
 0008-linuximq-imq-5.10-patch.patch
 0009-cve-2026-98432-ipv4-options-rcu.patch
+0010-cve-2026-99288-inet-reject-unhashed.patch
+0011-cve-2026-98364-xfrm-device-rcu.patch
+0012-cve-2026-98853-gso-recursion-limit.patch
+0013-cve-2026-99283-conntrack-rst-timeout.patch
+0014-cve-2026-99999-ipv4-checksum-start.patch
+0015-cve-2026-98077-sip-whitespace-bounds.patch
+0016-cve-2026-100070-sip-nat-contact-offset.patch
+0017-cve-2026-99281-tun-ownerless-permissions.patch
+0018-cve-2026-99139-tcp-congestion-rcu.patch
+0019-cve-2026-99138-tcp-cc-info-rcu.patch

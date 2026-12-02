@@ -171,7 +171,7 @@ Index: linux-5.10.205-untangle-3/net/netfilter/xt_physdev.c
  		return false;
  
  	if (!(info->bitmask & XT_PHYSDEV_OP_IN))
-@@ -80,8 +76,29 @@
+@@ -80,8 +76,30 @@
  	}
  
  match_outdev:
@@ -193,6 +193,7 @@ Index: linux-5.10.205-untangle-3/net/netfilter/xt_physdev.c
  		return true;
 +	}
 +
++	nf_bridge = nf_bridge_info_get(skb);
 +	if (info->bitmask & XT_PHYSDEV_OP_ISOUT &&
 +	    (!nf_bridge->physoutdev ^ !!(info->invert & XT_PHYSDEV_OP_ISOUT)))
 +		return false;
@@ -202,7 +203,7 @@ Index: linux-5.10.205-untangle-3/net/netfilter/xt_physdev.c
  
  	if (!outdev)
  		return false;
-@@ -99,13 +116,6 @@
+@@ -99,13 +117,6 @@
  	if (!(info->bitmask & XT_PHYSDEV_OP_MASK) ||
  	    info->bitmask & ~XT_PHYSDEV_OP_MASK)
  		return -EINVAL;

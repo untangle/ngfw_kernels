@@ -1,3 +1,31 @@
+linux (5.10.262-1+untangle4bullseye) bullseye; urgency=medium
+
+  * Restore the 5.10.205 policy: disable module signing and automatic
+    module signing, including lockdown support which otherwise selects
+    module signing. Disable EFI Secure Boot lockdown activation.
+  * Retain the v2 security backports; generated ABI is 5.10.0-60.
+
+ -- Untangle Buildbot <buildbot@untangle.com>  Wed, 18 Nov 2026 20:00:00 +0530
+
+linux (5.10.262-1+untangle2bullseye) bullseye; urgency=high
+
+  * Proposal: backport TCP lookup, XFRM, GSO, conntrack and checksum fixes
+    (CVE-2026-99288, CVE-2026-98364, CVE-2026-98853,
+    CVE-2026-99283, CVE-2026-99999).
+  * Backport SIP, TUN and TCP congestion-control fixes
+    (CVE-2026-98077, CVE-2026-100070, CVE-2026-99281,
+    CVE-2026-99139, CVE-2026-99138).
+  * Retain the existing CVE-2026-98432 IPv4 options RCU backport.
+
+ -- Untangle Buildbot <buildbot@untangle.com>  Wed, 18 Nov 2026 12:00:00 +0530
+
+linux (5.10.262-1+untangle1bullseye) bullseye; urgency=medium
+
+  * Rebase Bullseye kernel on Debian security source 5.10.262-1
+  * Carry existing Untangle kernel patches onto the refreshed source
+
+ -- Untangle Buildbot <buildbot@untangle.com>  Wed, 04 Nov 2026 10:53:50 +0530
+
 linux (5.10.205-2+untangle4bullseye) current; urgency=medium
 
   * NGFW-16105: Backport CVE-2026-98432 IPv4 socket options RCU fix
@@ -63,4 +91,3 @@ linux (5.10.70-1+untangle1bullseye) current; urgency=medium
   * Latest official bullseye kernel
 
  -- Sebastien Delafond <sdelafond@gmail.com>  Wed, 03 Nov 2021 09:34:48 +0100
-

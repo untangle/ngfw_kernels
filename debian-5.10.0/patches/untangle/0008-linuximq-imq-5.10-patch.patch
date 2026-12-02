@@ -1710,7 +1710,7 @@ Patch retrieved from linuximq's official tree[0]
 +{
 +	int packets;
 +
-+	return dequeue_skb(q, validate, &packets);
++	return dequeue_skb(q, validate, &packets, READ_ONCE(dev_tx_weight));
 +}
 +EXPORT_SYMBOL(qdisc_dequeue_skb);
 +
