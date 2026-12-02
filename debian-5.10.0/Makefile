@@ -35,10 +35,24 @@ export AUTOBUILD=1
 all:	clean pkgs
 
 download: $(ORIG_TARBALL) $(DEBIAN_TARBALL)
+ifeq ($(UPSTREAM_VERSION)-$(DEBIAN_VERSION),5.10.262-1)
+# Temporary fallback until these archives are available on the Arista mirror.
+# Check cached files too: earlier mirror responses could contain only 16 bytes.
+$(ORIG_TARBALL):
+	sh download-5.10.262.sh $@ $(ORIG_TARBALL_URL)
+$(DEBIAN_TARBALL):
+	sh download-5.10.262.sh $@ $(DEBIAN_TARBALL_URL)
+.PHONY: verify-source-archives
+verify-source-archives: $(ORIG_TARBALL) $(DEBIAN_TARBALL)
+	sh download-5.10.262.sh $(ORIG_TARBALL) $(ORIG_TARBALL_URL)
+	sh download-5.10.262.sh $(DEBIAN_TARBALL) $(DEBIAN_TARBALL_URL)
+download extract-stamp: | verify-source-archives
+else
 $(ORIG_TARBALL):
 	curl -O $(ORIG_TARBALL_URL)
 $(DEBIAN_TARBALL):
 	curl -O $(DEBIAN_TARBALL_URL)
+endif
 
 extract: extract-stamp
 extract-stamp: $(ORIG_TARBALL) $(DEBIAN_TARBALL)
