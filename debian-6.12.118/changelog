@@ -1,0 +1,10 @@
+linux (6.12.118-1+untangle1trixie) current; urgency=medium
+
+  * Evaluation candidate: rebase the NGFW Trixie kernel on Debian Security
+    linux 6.12.118-1.
+  * Carry the existing Trixie NGFW features, configuration, and reviewed
+    security changes after checking them against the 6.12.118 source.
+  * Verify PPPoE session cleanup and PMTU-based TCP MSS behavior in the exact
+    source package. Candidate is for local build and qualification only.
+
+ -- Rohit Singh <rohit@arista.com>  Mon, 07 Dec 2026 12:00:00 +0530

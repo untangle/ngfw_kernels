@@ -30,6 +30,10 @@ pipeline {
       steps {
         script {
           for (repository in repositories) {
+            // The Trixie Untangle kernel currently supports amd64 only.
+            if (repository == 'trixie' && architectures.any { it != 'amd64' }) {
+              error('The Trixie kernel build supports amd64 only; select ARCHITECTURES=amd64.')
+            }
             for (architecture in architectures) {
               def arch = "${architecture}" // FIXME: cmon now
               def repo = "${repository}" // FIXME: cmon now

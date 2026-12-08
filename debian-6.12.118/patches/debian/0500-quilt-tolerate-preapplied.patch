@@ -1,0 +1,16 @@
+Skip an empty featureset series; fail normally for any nonempty series error.
+NGFW source patches are applied before Debian featureset generation.
+
+--- a/debian/rules.real
++++ b/debian/rules.real
+@@ -117,7 +117,9 @@
+ 	mkdir -p '$(BUILD_DIR)'
+ 	rm -rf '$(DIR)'
+ 	$(call copy_source,$(DIR))
+-	cd '$(DIR)' && QUILT_PATCHES='$(CURDIR)/debian/patches-$*' QUILT_PC=.pc quilt push --quiltrc - -a -q --fuzz=0
++	if test -s '$(CURDIR)/debian/patches-$*/series'; then \
++	  cd '$(DIR)' && QUILT_PATCHES='$(CURDIR)/debian/patches-$*' QUILT_PC=.pc quilt push --quiltrc - -a -q --fuzz=0; \
++	fi
+ 	@$(stamp)
+ .PRECIOUS: $(STAMPS_DIR)/source_%
+ 
