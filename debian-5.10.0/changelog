@@ -1,11 +1,12 @@
-linux (5.10.262-1+untangle4bullseye) bullseye; urgency=medium
+linux (5.10.262-1+untangle5bullseye) bullseye; urgency=high
 
+  * Fix IPv6 fragment next-header offset truncation in conntrack reassembly.
   * Restore the 5.10.205 policy: disable module signing and automatic
     module signing, including lockdown support which otherwise selects
     module signing. Disable EFI Secure Boot lockdown activation.
   * Retain the v2 security backports; generated ABI is 5.10.0-60.
 
- -- Untangle Buildbot <buildbot@untangle.com>  Wed, 18 Nov 2026 20:00:00 +0530
+ -- Untangle Buildbot <buildbot@untangle.com>  Wed, 09 Dec 2026 12:00:00 +0530
 
 linux (5.10.262-1+untangle2bullseye) bullseye; urgency=high
 

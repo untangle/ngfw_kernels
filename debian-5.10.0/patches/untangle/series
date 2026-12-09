@@ -17,3 +17,4 @@
 0017-cve-2026-99281-tun-ownerless-permissions.patch
 0018-cve-2026-99139-tcp-congestion-rcu.patch
 0019-cve-2026-99138-tcp-cc-info-rcu.patch
+0020-cve-2026-139281-ipv6-fragment-offset.patch
